@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { RARITY_LABELS, cardColorName, parseManaCost } from '../../cards.js'
+import { cardColorName, cardRarityText, parseManaCost } from '../../cards.js'
 import CountBadge from '../atoms/CountBadge.vue'
 import ManaSymbol from '../atoms/ManaSymbol.vue'
 import RarityDot from '../atoms/RarityDot.vue'
@@ -15,43 +15,61 @@ const hasImageError = ref(false)
 
 const hasImage = computed(() => Boolean(props.card.imageUrl) && !hasImageError.value)
 const manaSymbols = computed(() => parseManaCost(props.card.manaCost))
-const rarityText = computed(() => {
-  const label = RARITY_LABELS[props.card.rarity]
-  return props.card.foil ? `${label} · Foil` : label
-})
+const rarityText = computed(() => cardRarityText(props.card))
+
+const emit = defineEmits(['select'])
 </script>
 
 <template>
   <article class="card-tile">
-    <div
-      class="card-tile__frame"
-      :class="[`card-tile__frame--rarity-${card.rarity}`, { 'card-tile__frame--foil': card.foil }]"
-    >
-      <img
-        v-if="hasImage"
-        class="card-tile__image"
-        :src="card.imageUrl"
-        :alt="card.name"
-        loading="lazy"
-        @error="hasImageError = true"
-      />
-      <template v-else>
-        <div class="card-tile__head">
-          <span class="card-tile__name">{{ card.name }}</span>
-          <span class="card-tile__cost">
-            <ManaSymbol v-for="(symbol, index) in manaSymbols" :key="index" :symbol="symbol" />
-          </span>
-        </div>
-        <div class="card-tile__art" :class="`card-tile__art--${cardColorName(card)}`"></div>
-        <div class="card-tile__type">{{ card.type }}</div>
-        <div class="card-tile__text" aria-hidden="true">
-          <span class="card-tile__text-line"></span>
-          <span class="card-tile__text-line"></span>
-          <span class="card-tile__text-line card-tile__text-line--short"></span>
-        </div>
-      </template>
-      <span v-if="card.foil" class="card-tile__foil-tag">Foil</span>
-      <CountBadge v-if="count > 1" class="card-tile__badge" :count="count" />
+    <div class="card-tile__stage">
+      <!-- poświata pod kartą w kolorze rzadkości (common jej nie ma) -->
+      <span
+        v-if="card.rarity !== 'common'"
+        class="card-tile__aura"
+        :class="`card-tile__aura--rarity-${card.rarity}`"
+        aria-hidden="true"
+      ></span>
+      <div
+        class="card-tile__frame"
+        :class="{
+          'card-tile__frame--foil': card.foil,
+          'card-tile__frame--with-image': hasImage,
+          'card-tile__frame--zoomable': hasImage,
+        }"
+        role="button"
+        tabindex="0"
+        :aria-label="`Podgląd karty ${card.name}`"
+        @click="emit('select')"
+        @keydown.enter.prevent="emit('select')"
+        @keydown.space.prevent="emit('select')"
+      >
+        <img
+          v-if="hasImage"
+          class="card-tile__image"
+          :src="card.imageUrl"
+          :alt="card.name"
+          loading="lazy"
+          @error="hasImageError = true"
+        />
+        <template v-else>
+          <div class="card-tile__head">
+            <span class="card-tile__name">{{ card.name }}</span>
+            <span class="card-tile__cost">
+              <ManaSymbol v-for="(symbol, index) in manaSymbols" :key="index" :symbol="symbol" />
+            </span>
+          </div>
+          <div class="card-tile__art" :class="`card-tile__art--${cardColorName(card)}`"></div>
+          <div class="card-tile__type">{{ card.type }}</div>
+          <div class="card-tile__text" aria-hidden="true">
+            <span class="card-tile__text-line"></span>
+            <span class="card-tile__text-line"></span>
+            <span class="card-tile__text-line card-tile__text-line--short"></span>
+          </div>
+        </template>
+        <span v-if="card.foil" class="card-tile__foil-tag">Foil</span>
+        <CountBadge v-if="count > 1" class="card-tile__badge" :count="count" />
+      </div>
     </div>
     <p class="card-tile__caption">{{ card.name }}</p>
     <p class="card-tile__meta"><RarityDot :rarity="card.rarity" />{{ rarityText }}</p>
@@ -64,34 +82,102 @@ const rarityText = computed(() => {
   margin: 0;
 }
 
+/* Scena karty: poświata i ramka. isolation tworzy osobną warstwę, dzięki czemu poświata (z-index: -1) leży pod kartą,
+   ale nad tłem sekcji wyników. Przy najechaniu cała scena idzie nad sąsiednie karty (potrzebne przy powiększeniu). */
+.card-tile__stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.card-tile__stage:hover {
+  z-index: 3;
+}
+
+/* Światło dookoła karty: element w kształcie karty, leżący pod nią, z czterema warstwami cienia (box-shadow)
+   w kolorze rzadkości. Pierwsza warstwa jest wąska i pełna, każda następna szersza i bardziej przezroczysta
+   (color-mix miesza kolor z przezroczystością), więc najmocniej świeci przy samej krawędzi, a dalej słabnie. */
+.card-tile__aura {
+  --aura-color: transparent;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 0 calc(var(--card-aura-reach) * .15) calc(var(--card-aura-reach) * .1) var(--aura-color),
+    0 0 calc(var(--card-aura-reach) * .4) calc(var(--card-aura-reach) * .15) color-mix(in srgb, var(--aura-color) 70%, transparent),
+    0 0 calc(var(--card-aura-reach) * .75) calc(var(--card-aura-reach) * .2) color-mix(in srgb, var(--aura-color) 40%, transparent),
+    0 0 var(--card-aura-reach) calc(var(--card-aura-reach) * .25) color-mix(in srgb, var(--aura-color) 15%, transparent);
+  pointer-events: none;
+}
+
+.card-tile__aura--rarity-uncommon {
+  --aura-color: var(--color-rarity-uncommon);
+}
+
+/* Rare i mythic lekko pulsują: zmienia się tylko jasność światła, jego rozmiar zostaje ten sam. */
+.card-tile__aura--rarity-rare {
+  --aura-color: var(--color-rarity-rare);
+  animation: card-aura-pulse var(--card-aura-pulse-duration) ease-in-out infinite;
+}
+
+.card-tile__aura--rarity-mythic {
+  --aura-color: var(--color-rarity-mythic);
+  animation: card-aura-pulse var(--card-aura-pulse-duration) ease-in-out infinite;
+}
+
+@keyframes card-aura-pulse {
+  0%,
+  100% {
+    opacity: .45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-tile__aura--rarity-rare,
+  .card-tile__aura--rarity-mythic {
+    animation: none;
+  }
+}
+
+/* Karta bez obramowania: rzadkość pokazuje tylko poświata (.card-tile__aura). */
 .card-tile__frame {
-  --card-glow: transparent;
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   aspect-ratio: 63 / 88;
   padding: var(--space-2);
-  border: 1px solid var(--color-rarity-common-border);
   border-radius: var(--radius-card);
   background: var(--color-card-face);
   color: var(--color-card-text);
-  box-shadow: 0 0 0 1px var(--card-glow), 0 0 22px 2px var(--card-glow), var(--shadow-card);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
 }
 
-.card-tile__frame--rarity-uncommon {
-  --card-glow: var(--color-rarity-uncommon-glow);
-  border-color: var(--color-rarity-uncommon-border);
+.card-tile__frame:focus-visible {
+  outline: 2px solid var(--color-sun);
+  outline-offset: 3px;
 }
 
-.card-tile__frame--rarity-rare {
-  --card-glow: var(--color-rarity-rare-glow);
-  border-color: var(--color-rarity-rare-border);
+/* Powiększenie po najechaniu: karta rośnie w miejscu i przykrywa sąsiadów (z-index sceny), a po zjechaniu myszą wraca.
+   Tylko karty z obrazem. Obraz ze Scryfall (488 × 680 px) jest na tyle duży, że po powiększeniu się nie rozmywa. */
+.card-tile__frame--zoomable {
+  transition: transform var(--card-preview-duration) ease-out, box-shadow var(--card-preview-duration) ease-out;
 }
 
-.card-tile__frame--rarity-mythic {
-  --card-glow: var(--color-rarity-mythic-glow);
-  border-color: var(--color-rarity-mythic-border);
+.card-tile__frame--zoomable:hover {
+  transform: scale(var(--card-preview-scale));
+  box-shadow: var(--shadow-card-preview);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-tile__frame--zoomable {
+    transition: none;
+  }
 }
 
 /* tęczowy połysk karty foil */
@@ -105,12 +191,18 @@ const rarityText = computed(() => {
   pointer-events: none;
 }
 
+/* Karta z obrazem: obraz wypełnia całą ramkę. Odstęp (padding) zostaje
+   tylko w karcie zastępczej, która układa nazwę, ilustrację i tekst jak na prawdziwej karcie. */
+.card-tile__frame--with-image {
+  padding: 0;
+}
+
 .card-tile__image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-card);
 }
 
 .card-tile__head {
@@ -215,7 +307,7 @@ const rarityText = computed(() => {
   top: calc(-1 * var(--space-2));
   left: var(--space-3);
   padding: 2px var(--space-2);
-  border: 1px solid var(--color-rarity-common-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   background: var(--color-card-panel);
   color: var(--color-card-text);

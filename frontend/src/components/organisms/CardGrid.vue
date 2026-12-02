@@ -5,12 +5,14 @@ defineProps({
   // [{ key, card, count }] z useCardList
   items: { type: Array, required: true },
 })
+
+const emit = defineEmits(['cardSelect'])
 </script>
 
 <template>
   <ul class="card-grid">
     <li v-for="item in items" :key="item.key" class="card-grid__item">
-      <CardTile :card="item.card" :count="item.count" />
+      <CardTile :card="item.card" :count="item.count" @select="emit('cardSelect', item.card)" />
     </li>
   </ul>
 </template>

@@ -4,6 +4,7 @@ import { getSets, openPacks } from '../api.js'
 import { formatCardCount } from '../cards.js'
 import StatusMessage from '../components/atoms/StatusMessage.vue'
 import BoosterStage from '../components/organisms/BoosterStage.vue'
+import CardPreviewDialog from '../components/organisms/CardPreviewDialog.vue'
 import OpenPackPanel from '../components/organisms/OpenPackPanel.vue'
 import ResultsSection from '../components/organisms/ResultsSection.vue'
 import MainLayout from '../components/templates/MainLayout.vue'
@@ -45,6 +46,8 @@ const { isLoading: isOpening, errorMessage: openErrorMessage, run: runOpenAction
 
 const openedCards = ref([])
 const openedDescription = ref('')
+// karta pokazana w podglądzie na środku ekranu; null, gdy podgląd jest zamknięty
+const previewCard = ref(null)
 const { sortKey, isDescending, isGrouped, items, uniqueCount, rarityCounts } = useCardList(openedCards)
 
 const selectedSet = computed(() => sets.value.find((set) => set.code === selectedSetCode.value))
@@ -155,8 +158,10 @@ onMounted(loadSets)
           @sort-key-change="sortKey = $event"
           @order-toggle="isDescending = !isDescending"
           @grouped-change="isGrouped = $event"
+          @card-select="previewCard = $event"
         />
       </template>
+      <CardPreviewDialog :card="previewCard" @close="previewCard = null" />
     </div>
   </MainLayout>
 </template>

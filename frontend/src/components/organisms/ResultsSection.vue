@@ -16,7 +16,7 @@ defineProps({
   isGrouped: { type: Boolean, required: true },
 })
 
-const emit = defineEmits(['sortKeyChange', 'orderToggle', 'groupedChange'])
+const emit = defineEmits(['sortKeyChange', 'orderToggle', 'groupedChange', 'cardSelect'])
 </script>
 
 <template>
@@ -40,7 +40,7 @@ const emit = defineEmits(['sortKeyChange', 'orderToggle', 'groupedChange'])
       @order-toggle="emit('orderToggle')"
       @grouped-change="emit('groupedChange', $event)"
     />
-    <CardGrid :items="items" />
+    <CardGrid :items="items" @card-select="emit('cardSelect', $event)" />
   </section>
 </template>
 

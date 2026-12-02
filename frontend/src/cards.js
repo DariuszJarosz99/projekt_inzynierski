@@ -11,6 +11,12 @@ export const RARITY_LABELS = {
   mythic: 'Mythic',
 }
 
+/** "Rare" albo "Rare · Foil"; używają tego kafelek karty i podgląd karty. */
+export function cardRarityText(card) {
+  const label = RARITY_LABELS[card.rarity] ?? card.rarity
+  return card.foil ? `${label} · Foil` : label
+}
+
 /** Kolejność kolorów jak w grze (WUBRG); nazwy odpowiadają tokenom --color-mana-*. */
 export const MANA_COLOR_NAMES = {
   W: 'white',

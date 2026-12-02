@@ -30,6 +30,7 @@
   --color-results-bg: rgba(255, 255, 255, .75);
   --color-error: #b0412b;
   --color-logo-outline: #1b1a17;
+  --color-backdrop: rgba(27, 26, 23, .6);
 
   /* scena boostera i paczka */
   --color-stage-bg: rgba(255, 255, 255, .6);
@@ -74,19 +75,17 @@
   --color-art-colorless-top: #ece9e2;
   --color-art-colorless-bottom: #a8a296;
 
-  /* rzadkości: kropka, obramowanie karty, poświata */
-  --color-rarity-common: #b9b3a5;
-  --color-rarity-common-border: #e2dccb;
-  --color-rarity-common-glow: transparent;
-  --color-rarity-uncommon: #7f9bb8;
-  --color-rarity-uncommon-border: #b9c8d6;
-  --color-rarity-uncommon-glow: rgba(120, 150, 180, .55);
-  --color-rarity-rare: #d6aa46;
-  --color-rarity-rare-border: #dcc07a;
-  --color-rarity-rare-glow: rgba(214, 170, 70, .70);
-  --color-rarity-mythic: #e2692d;
-  --color-rarity-mythic-border: #e59a62;
-  --color-rarity-mythic-glow: rgba(226, 105, 45, .75);
+  /* rzadkości jak kolory symbolu wydania w MTG Arena: common czarny, uncommon srebrny, rare złoty, mythic brązowy
+     (czerwono-pomarańczowy); kropka rzadkości i kolor poświaty karty */
+  --color-rarity-common: #2b2925;
+  --color-rarity-uncommon: #a3afbb;
+  --color-rarity-rare: #c9a227;
+  --color-rarity-mythic: #c8562a;
+
+  /* poświata dookoła karty (uncommon, rare, mythic): najmocniejsza przy krawędzi, słabnie na zewnątrz;
+     reach to jej zasięg od krawędzi; rare i mythic lekko pulsują */
+  --card-aura-reach: 16px;
+  --card-aura-pulse-duration: 1.6s;
 
   /* mana (logo i symbole kosztu) */
   --color-mana-white: #efe4c2;
@@ -103,6 +102,11 @@
   --shadow-primary: 0 10px 24px -10px rgba(60, 45, 10, .5);
   --shadow-card: 0 14px 28px -16px rgba(60, 45, 10, .35);
   --shadow-small: 0 1px 2px rgba(60, 45, 10, .12);
+  --shadow-card-preview: 0 24px 48px -12px rgba(60, 45, 10, .55);
+
+  /* powiększenie karty po najechaniu */
+  --card-preview-scale: 2;
+  --card-preview-duration: 250ms;
 
   /* odstępy */
   --space-1: 4px;
@@ -162,6 +166,7 @@
   --size-stepper-value: 44px;
   --size-quick-width: 40px;
   --size-quick-height: 32px;
+  --size-card-preview: 488px;
   --size-count-badge: 30px;
   --size-rarity-dot: 8px;
   --size-mana-symbol: 11px;
