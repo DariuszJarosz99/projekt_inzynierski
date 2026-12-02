@@ -1,0 +1,37 @@
+{
+  "meta": { "date": "2026-12-02", "version": "fikcyjne wydanie testowe" },
+  "data": {
+    "code": "SAM",
+    "name": "Wydanie przykładowe",
+    "releaseDate": "2026-12-02",
+    "cards": [
+      { "uuid": "sam-c1", "name": "Dawnfield Squire", "rarity": "common", "manaCost": "{W}", "manaValue": 1.0, "colors": ["W"], "type": "Creature — Human Soldier", "identifiers": { "scryfallId": "a1000000-0000-0000-0000-000000000001" } },
+      { "uuid": "sam-c2", "name": "Drowned Whisper", "rarity": "common", "manaCost": "{U}", "manaValue": 1.0, "colors": ["U"], "type": "Instant", "identifiers": { "scryfallId": "b2000000-0000-0000-0000-000000000002" } },
+      { "uuid": "sam-c3", "name": "Cinder Pup", "rarity": "common", "manaCost": "{R}", "manaValue": 1.0, "colors": ["R"], "type": "Creature — Elemental Dog", "identifiers": { "scryfallId": "c3000000-0000-0000-0000-000000000003" } },
+      { "uuid": "sam-c4", "name": "Plains", "rarity": "common", "manaValue": 0.0, "colors": [], "type": "Basic Land — Plains", "identifiers": {} },
+      { "uuid": "sam-r1", "name": "Archive of Lost Tides", "rarity": "rare", "manaCost": "{1}{U}{U}", "manaValue": 3.0, "colors": ["U"], "type": "Artifact", "identifiers": { "scryfallId": "d4000000-0000-0000-0000-000000000004" } },
+      { "uuid": "sam-m1", "name": "Seraph of the Dawnspire", "rarity": "mythic", "manaCost": "{3}{W}{W}", "manaValue": 5.0, "colors": ["W"], "type": "Creature — Angel", "identifiers": { "scryfallId": "e5000000-0000-0000-0000-000000000005" } }
+    ],
+    "booster": {
+      "default": {
+        "boosters": [
+          { "contents": { "common": 3, "rare": 1, "foilCommon": 1 }, "weight": 3 },
+          { "contents": { "common": 4, "rare": 1 }, "weight": 1 }
+        ],
+        "boostersTotalWeight": 4,
+        "sheets": {
+          "common": { "cards": { "sam-c1": 1, "sam-c2": 1, "sam-c3": 2, "sam-c4": 4 }, "foil": false, "totalWeight": 8 },
+          "rare": { "cards": { "sam-r1": 2, "sam-m1": 1 }, "foil": false, "totalWeight": 3 },
+          "foilCommon": { "cards": { "sam-c1": 1, "sam-c2": 1 }, "foil": true, "allowDuplicates": true, "totalWeight": 2 }
+        }
+      },
+      "balanced": {
+        "boosters": [ { "contents": { "balancedCommon": 3 }, "weight": 1 } ],
+        "boostersTotalWeight": 1,
+        "sheets": {
+          "balancedCommon": { "cards": { "sam-c1": 1, "sam-c2": 1, "sam-c3": 1 }, "balanceColors": true, "foil": false, "totalWeight": 3 }
+        }
+      }
+    }
+  }
+}

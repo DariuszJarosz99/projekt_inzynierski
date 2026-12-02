@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { getSets, openPack } from '../api.js'
+import { getSets, openPacks } from '../api.js'
 import { formatCardCount } from '../cards.js'
 import StatusMessage from '../components/atoms/StatusMessage.vue'
 import BoosterStage from '../components/organisms/BoosterStage.vue'
@@ -11,12 +11,29 @@ import { useAction } from '../composables/useAction.js'
 import { useCardList } from '../composables/useCardList.js'
 
 // Rodzaje produktu to tylko Booster Pack i Booster Box (docs/frontend.md). Box to 36 zwykłych paczek.
+// Najwięcej można zamówić 36 boxów. Paczek pojedynczo można tyle samo, co w 36 boxach (36 × 36 = 1296),
+// żeby dało się otworzyć np. półtora boxu (54 paczki). 1296 to też limit serwera (ADR-017).
+const PACKS_PER_BOX = 36
+const MAX_BOX_COUNT = 36
 const PRODUCTS = [
-  { key: 'pack', name: 'Booster Pack', description: 'pojedyncza paczka', packsPerUnit: 1, counterLabel: 'Liczba paczek' },
-  { key: 'box', name: 'Booster Box', description: '36 paczek', packsPerUnit: 36, counterLabel: 'Liczba boxów' },
+  {
+    key: 'pack',
+    name: 'Booster Pack',
+    description: 'pojedyncza paczka',
+    packsPerUnit: 1,
+    maxCount: MAX_BOX_COUNT * PACKS_PER_BOX,
+    counterLabel: 'Liczba paczek',
+  },
+  {
+    key: 'box',
+    name: 'Booster Box',
+    description: `${PACKS_PER_BOX} paczek`,
+    packsPerUnit: PACKS_PER_BOX,
+    maxCount: MAX_BOX_COUNT,
+    counterLabel: 'Liczba boxów',
+  },
 ]
 const QUICK_PACK_COUNTS = [1, 3, 6, 12]
-const MAX_PACK_COUNT = 36
 
 const sets = ref([])
 const selectedSetCode = ref('')
@@ -49,13 +66,9 @@ async function loadSets() {
 async function openSelectedProduct() {
   const set = selectedSet.value
   const packCount = count.value * selectedProduct.value.packsPerUnit
-  // Na razie API otwiera jedną paczkę na żądanie, więc wołamy je tyle razy, ile paczek wybrano.
-  const cards = []
-  for (let packNumber = 0; packNumber < packCount; packNumber += 1) {
-    const openedPack = await openPack(set.code, set.boosterTypes[0])
-    cards.push(...openedPack.cards)
-  }
-  return cards
+  // Jedno zapytanie na wszystkie paczki; serwer zwraca listę paczek, a wynik pokazuje wszystkie karty razem.
+  const packs = await openPacks(set.code, set.boosterTypes[0], packCount)
+  return packs.flatMap((pack) => pack.cards)
 }
 
 async function onOpen() {
@@ -67,8 +80,18 @@ async function onOpen() {
   }
 }
 
+function clampCount(newCount, product) {
+  return Math.min(Math.max(newCount, 1), product.maxCount)
+}
+
 function onCountChange(newCount) {
-  count.value = Math.min(Math.max(newCount, 1), MAX_PACK_COUNT)
+  count.value = clampCount(newCount, selectedProduct.value)
+}
+
+// Przy zmianie z paczek na boxy np. 54 paczki zamieniają się w 36 boxów (maksimum), a nie w 54 boxy.
+function onProductSelect(productKey) {
+  selectedProductKey.value = productKey
+  count.value = clampCount(count.value, selectedProduct.value)
 }
 
 onMounted(loadSets)
@@ -106,14 +129,14 @@ onMounted(loadSets)
             :selected-product-key="selectedProductKey"
             :counter-label="selectedProduct.counterLabel"
             :count="count"
-            :max-count="MAX_PACK_COUNT"
+            :max-count="selectedProduct.maxCount"
             :quick-counts="QUICK_PACK_COUNTS"
             :summary-text="summaryText"
             :total-cards-text="totalCardsText"
             :is-opening="isOpening"
             :error-message="openErrorMessage"
             @set-select="selectedSetCode = $event"
-            @product-select="selectedProductKey = $event"
+            @product-select="onProductSelect"
             @count-change="onCountChange"
             @open="onOpen"
           />

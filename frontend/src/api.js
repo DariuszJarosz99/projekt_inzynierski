@@ -1,8 +1,7 @@
 // Jedyne miejsce z zapytaniami do backendu (ADR-003).
-// Backend jeszcze nie istnieje, więc funkcje zwracają dane z mockData.js. Kształt danych jest taki,
-// jaki ma zwracać backend; po jego powstaniu zmienia się tylko wnętrze tych funkcji.
+// W trybie deweloperskim serwer Vite przekazuje /api do backendu (vite.config.js).
 
-import { MOCK_SETS, takeNextMockPack } from './mockData.js'
+const API_PREFIX = '/api'
 
 /**
  * @typedef {Object} CardSet
@@ -14,11 +13,10 @@ import { MOCK_SETS, takeNextMockPack } from './mockData.js'
  */
 
 /**
- * Pola manaCost, manaValue, colors i type trzeba potwierdzić na prawdziwym pliku MTGJSON.
  * @typedef {Object} Card
  * @property {string} uuid
  * @property {string} name
- * @property {'common' | 'uncommon' | 'rare' | 'mythic'} rarity
+ * @property {string} rarity     common, uncommon, rare, mythic (MTGJSON zna też rzadsze wartości, np. special)
  * @property {boolean} foil
  * @property {string | null} imageUrl
  * @property {string} manaCost   np. "{3}{W}{W}"
@@ -34,15 +32,43 @@ import { MOCK_SETS, takeNextMockPack } from './mockData.js'
  * @property {Card[]} cards
  */
 
-/** Docelowo: GET /api/sets. */
-export async function getSets() {
-  return MOCK_SETS.map((set) => ({ ...set }))
+/** Wysyła zapytanie i zwraca odpowiedź JSON. Błąd zamienia na wyjątek z polskim komunikatem. */
+async function request(path, options = {}) {
+  let response
+  try {
+    response = await fetch(`${API_PREFIX}${path}`, { headers: { Accept: 'application/json' }, ...options })
+  } catch {
+    throw new Error('Brak połączenia z serwerem.')
+  }
+  if (!response.ok) {
+    throw new Error(await readErrorMessage(response))
+  }
+  return response.json()
+}
+
+/** Backend opisuje błąd w polu detail (FastAPI). Gdy go nie ma, podajemy sam kod odpowiedzi. */
+async function readErrorMessage(response) {
+  try {
+    const body = await response.json()
+    if (typeof body.detail === 'string') {
+      return body.detail
+    }
+  } catch {
+    // odpowiedź nie jest JSON-em, zostaje komunikat ogólny
+  }
+  return `Serwer zwrócił błąd (${response.status}).`
+}
+
+/** @returns {Promise<CardSet[]>} */
+export function getSets() {
+  return request('/sets')
 }
 
 /**
- * Docelowo: POST /api/sets/{setCode}/boosters/{boosterType}/open.
- * @returns {Promise<OpenedPack>}
+ * Otwiera `count` paczek jednym zapytaniem. Serwer przyjmuje od 1 do 1296 paczek (36 boxów), inaczej odpowiada 422.
+ * @returns {Promise<OpenedPack[]>} jedna pozycja na każdą paczkę
  */
-export async function openPack(setCode, boosterType) {
-  return { setCode, boosterType, cards: takeNextMockPack() }
+export function openPacks(setCode, boosterType, count) {
+  const path = `/sets/${encodeURIComponent(setCode)}/boosters/${encodeURIComponent(boosterType)}/open?count=${count}`
+  return request(path, { method: 'POST' })
 }

@@ -9,7 +9,11 @@ import TopBar from '../organisms/TopBar.vue'
     <main class="main-layout__content">
       <slot />
     </main>
-    <footer class="main-layout__footer">Projekt nieoficjalny, niezwiązany z Wizards of the Coast.</footer>
+    <footer class="main-layout__footer">
+      Projekt nieoficjalny: Fan Content dozwolony przez Fan Content Policy. Nie jest zatwierdzony ani wspierany
+      przez Wizards of the Coast. Obrazy kart i symbole many należą do Wizards of the Coast, LLC.
+      Obrazy kart pochodzą ze Scryfall, dane kart z MTGJSON.
+    </footer>
   </div>
 </template>
 

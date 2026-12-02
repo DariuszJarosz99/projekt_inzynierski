@@ -1,5 +1,5 @@
 <script setup>
-defineProps({
+const props = defineProps({
   label: { type: String, required: true },
   count: { type: Number, required: true },
   minCount: { type: Number, default: 1 },
@@ -8,6 +8,30 @@ defineProps({
 })
 
 const emit = defineEmits(['countChange'])
+
+/** Liczba z pola tekstowego, zaokrąglona i ograniczona do zakresu; null, gdy pole jest puste lub to nie liczba. */
+function parseTypedCount(text) {
+  const typed = Number(text)
+  if (text.trim() === '' || !Number.isFinite(typed)) {
+    return null
+  }
+  return Math.min(Math.max(Math.round(typed), props.minCount), props.maxCount)
+}
+
+// Podczas pisania zgłaszamy każdą poprawną liczbę, żeby „Otwórz” zawsze używał tego, co widać w polu.
+function onInput(event) {
+  const typedCount = parseTypedCount(event.target.value)
+  if (typedCount !== null) {
+    emit('countChange', typedCount)
+  }
+}
+
+// Po wyjściu z pola poprawiamy jego treść: pusta lub zła wartość wraca do bieżącej liczby, zbyt duża do maksimum.
+function onChange(event) {
+  const typedCount = parseTypedCount(event.target.value) ?? props.count
+  event.target.value = String(typedCount)
+  emit('countChange', typedCount)
+}
 </script>
 
 <template>
@@ -24,7 +48,18 @@ const emit = defineEmits(['countChange'])
         >
           −
         </button>
-        <output class="pack-counter__value" aria-live="polite">{{ count }}</output>
+        <input
+          class="pack-counter__value"
+          type="number"
+          inputmode="numeric"
+          :min="minCount"
+          :max="maxCount"
+          step="1"
+          :value="count"
+          aria-labelledby="pack-counter-label"
+          @input="onInput"
+          @change="onChange"
+        />
         <button
           type="button"
           class="pack-counter__step"
@@ -92,10 +127,30 @@ const emit = defineEmits(['countChange'])
 
 .pack-counter__value {
   width: var(--size-stepper-value);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
   font-size: var(--font-size-button);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   text-align: center;
+  /* bez strzałek przeglądarki: zmianę o jeden dają przyciski − i + */
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.pack-counter__value::-webkit-inner-spin-button,
+.pack-counter__value::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.pack-counter__value:focus-visible {
+  outline: 2px solid var(--color-sun);
+  outline-offset: -2px;
+  border-radius: var(--radius-small);
 }
 
 .pack-counter__quick-list {

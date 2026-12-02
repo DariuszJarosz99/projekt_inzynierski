@@ -7,3 +7,11 @@ design/
 # Frontend: zależności i wynik budowania odtwarza się poleceniami npm
 node_modules/
 dist/
+
+# Backend: środowisko Pythona i pliki pośrednie
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Dane wydań MTGJSON pobiera polecenie: python -m app.cli sync KOD
+backend/data/sets/*.json
