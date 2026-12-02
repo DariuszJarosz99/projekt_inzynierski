@@ -137,3 +137,26 @@ onMounted(loadSets)
     </div>
   </MainLayout>
 </template>
+
+<style scoped>
+.open-pack-view__status {
+  max-width: var(--size-content);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-7);
+}
+
+.open-pack-view__stage {
+  display: grid;
+  grid-template-columns: 1fr var(--size-panel);
+  align-items: center;
+  gap: var(--space-8);
+  max-width: var(--size-content);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-7);
+}
+
+.open-pack-view__results {
+  max-width: calc(var(--size-results) - 2 * var(--space-7));
+  margin: 0 auto var(--space-8);
+}
+</style>

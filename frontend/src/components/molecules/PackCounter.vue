@@ -51,3 +51,72 @@ const emit = defineEmits(['countChange'])
     </div>
   </div>
 </template>
+
+<style scoped>
+.pack-counter__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-label);
+  font-weight: 500;
+}
+
+.pack-counter__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pack-counter__stepper {
+  display: flex;
+  align-items: center;
+  height: var(--size-field-height);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-card);
+}
+
+.pack-counter__step {
+  width: var(--size-stepper-button);
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: var(--font-size-pack-name);
+  cursor: pointer;
+}
+
+.pack-counter__step:disabled {
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+.pack-counter__value {
+  width: var(--size-stepper-value);
+  font-size: var(--font-size-button);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.pack-counter__quick-list {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.pack-counter__quick {
+  min-width: var(--size-quick-width);
+  height: var(--size-quick-height);
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+}
+
+.pack-counter__quick--selected {
+  background: var(--color-sun-soft);
+  color: var(--color-accent-text);
+  font-weight: 500;
+}
+</style>

@@ -14,3 +14,16 @@ defineProps({
     {{ text }}
   </p>
 </template>
+
+<style scoped>
+.status-message {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.status-message--error {
+  color: var(--color-error);
+}
+</style>

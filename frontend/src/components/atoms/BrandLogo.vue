@@ -11,3 +11,27 @@
     </g>
   </svg>
 </template>
+
+<style scoped>
+.brand-logo {
+  width: var(--size-logo);
+  height: var(--size-logo);
+}
+
+.brand-logo__outline {
+  stroke: var(--color-logo-outline);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.brand-logo__petal--white { fill: var(--color-mana-white); }
+.brand-logo__petal--blue { fill: var(--color-mana-blue); }
+.brand-logo__petal--black { fill: var(--color-mana-black); }
+.brand-logo__petal--red { fill: var(--color-mana-red); }
+.brand-logo__petal--green { fill: var(--color-mana-green); }
+
+.brand-logo__center {
+  fill: var(--color-logo-outline);
+  stroke: none;
+}
+</style>

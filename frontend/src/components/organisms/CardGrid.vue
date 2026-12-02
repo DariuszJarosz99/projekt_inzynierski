@@ -14,3 +14,18 @@ defineProps({
     </li>
   </ul>
 </template>
+
+<style scoped>
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-grid__item {
+  min-width: 0;
+}
+</style>

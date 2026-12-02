@@ -15,3 +15,21 @@ defineProps({
     </li>
   </ul>
 </template>
+
+<style scoped>
+.rarity-summary {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+}
+
+.rarity-summary__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+</style>

@@ -22,3 +22,78 @@ import BrandLogo from '../atoms/BrandLogo.vue'
     </div>
   </header>
 </template>
+
+<style scoped>
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--size-topbar-height);
+  padding: 0 var(--space-7);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-topbar-bg);
+  backdrop-filter: blur(8px);
+}
+
+.top-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.top-bar__name {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.top-bar__name-suffix {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.top-bar__nav {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.top-bar__link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  text-decoration: none;
+}
+
+.top-bar__link--active {
+  background: var(--color-accent-bg);
+  color: var(--color-accent-text);
+  font-weight: 500;
+}
+
+.top-bar__link--disabled {
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+.top-bar__account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.top-bar__avatar {
+  display: grid;
+  place-items: center;
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+</style>

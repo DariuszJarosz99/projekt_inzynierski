@@ -43,3 +43,39 @@ const emit = defineEmits(['sortKeyChange', 'orderToggle', 'groupedChange'])
     <CardGrid :items="items" />
   </section>
 </template>
+
+<style scoped>
+.results-section {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-results-bg);
+  backdrop-filter: blur(10px);
+}
+
+.results-section__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.results-section__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-results-title);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.results-section__description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.results-section__highlight {
+  color: var(--color-text);
+  font-weight: 500;
+}
+</style>
