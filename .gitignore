@@ -1,0 +1,9 @@
+# Dokumenty robocze i instrukcje dla AI: tylko lokalnie, nie trafiają na GitHub
+AGENTS.md
+CLAUDE.md
+docs/
+design/
+
+# Frontend: zależności i wynik budowania odtwarza się poleceniami npm
+node_modules/
+dist/

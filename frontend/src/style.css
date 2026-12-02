@@ -1,0 +1,1167 @@
+/* =========================================================================
+   Wspólny arkusz stylów (ADR-011, docs/frontend.md).
+   Kolejność: tokeny, style bazowe, atomy, molekuły, organizmy,
+   szablony, widoki. Wartości tokenów: docs/design.md.
+   ========================================================================= */
+
+/* ----- Tokeny (biała mana, Plains) ----- */
+:root {
+  /* kolory interfejsu */
+  --color-bg: #fbfaf6;
+  --color-surface: #f4f1e8;
+  --color-card: #ffffff;
+  --color-border: #e8e3d6;
+  --color-border-strong: #d6cfbd;
+  --color-text: #1b1a17;
+  --color-text-muted: #77725f;
+  --color-text-faint: #aca690;
+  --color-sun: #c9a55a;
+  --color-sun-soft: #f3e7c7;
+  --color-sun-glow: rgba(240, 214, 150, .45);
+  --color-dot-grid: rgba(120, 105, 70, .13);
+  --color-topbar-bg: rgba(251, 250, 246, .8);
+  --color-accent-text: #1b1a17;
+  --color-accent-bg: #f3e7c7;
+  --color-eyebrow-text: #8a7748;
+  --color-primary-bg: #1b1a17;
+  --color-primary-text: #fffaf0;
+  --color-option-selected-bg: #fffbef;
+  --color-option-selected-ring: rgba(201, 165, 90, .14);
+  --color-option-dot-ring: #f3e7c7;
+  --color-results-bg: rgba(255, 255, 255, .75);
+  --color-error: #b0412b;
+  --color-logo-outline: #1b1a17;
+
+  /* scena boostera i paczka */
+  --color-stage-bg: #ffffff;
+  --color-stage-ray: rgba(201, 165, 90, .10);
+  --color-stage-glow: #f3e7c7;
+  --color-stage-glow-fade: rgba(243, 231, 199, .5);
+  --color-stage-ring: rgba(201, 165, 90, .35);
+  --color-stage-ring-outer: rgba(201, 165, 90, .22);
+  --color-pack-front: linear-gradient(160deg, #fffdf6 0%, #f6efdc 55%, #ece1c2 100%);
+  --color-pack-border: #e2d6b6;
+  --color-pack-back: #f1ebdb;
+  --color-pack-back-far: #f6f2e6;
+  --color-pack-back-border: #e2d6b6;
+  --color-pack-crimp: rgba(160, 130, 60, .22);
+  --color-pack-detail: #9a8a5f;
+  --color-pack-divider: rgba(160, 130, 60, .25);
+  --color-pack-title: #1b1a17;
+
+  /* karta w siatce */
+  --color-card-face: #fbf8f0;
+  --color-card-panel: #ffffff;
+  --color-card-panel-border: #ebe5d6;
+  --color-card-text: #1b1a17;
+  --color-card-type-text: #5f5a4c;
+  --color-card-text-line: #ece7da;
+  --color-card-badge-bg: #1b1a17;
+  --color-card-badge-text: #ffffff;
+  --color-art-sun: rgba(255, 255, 255, .55);
+  --color-art-hill: rgba(0, 0, 0, .12);
+  --color-foil-sheen: linear-gradient(125deg, rgba(255, 120, 170, .22), rgba(255, 230, 120, .2) 30%,
+    rgba(120, 230, 200, .22) 55%, rgba(130, 160, 255, .24) 80%, rgba(230, 140, 255, .2));
+  --color-art-white-top: #fbf3da;
+  --color-art-white-bottom: #e8d49c;
+  --color-art-blue-top: #dce9f5;
+  --color-art-blue-bottom: #6f9fd2;
+  --color-art-black-top: #ddd6df;
+  --color-art-black-bottom: #5e5464;
+  --color-art-red-top: #f8d9c9;
+  --color-art-red-bottom: #d0603f;
+  --color-art-green-top: #dcecd6;
+  --color-art-green-bottom: #5f9a67;
+  --color-art-colorless-top: #ece9e2;
+  --color-art-colorless-bottom: #a8a296;
+
+  /* rzadkości: kropka, obramowanie karty, poświata */
+  --color-rarity-common: #b9b3a5;
+  --color-rarity-common-border: #e2dccb;
+  --color-rarity-common-glow: transparent;
+  --color-rarity-uncommon: #7f9bb8;
+  --color-rarity-uncommon-border: #b9c8d6;
+  --color-rarity-uncommon-glow: rgba(120, 150, 180, .55);
+  --color-rarity-rare: #d6aa46;
+  --color-rarity-rare-border: #dcc07a;
+  --color-rarity-rare-glow: rgba(214, 170, 70, .70);
+  --color-rarity-mythic: #e2692d;
+  --color-rarity-mythic-border: #e59a62;
+  --color-rarity-mythic-glow: rgba(226, 105, 45, .75);
+
+  /* mana (logo i symbole kosztu) */
+  --color-mana-white: #efe4c2;
+  --color-mana-blue: #4a8ac9;
+  --color-mana-black: #4a4247;
+  --color-mana-red: #d9573f;
+  --color-mana-green: #4b9663;
+  --color-mana-colorless: #d9d4c8;
+  --color-mana-generic-text: #3a362c;
+  --color-mana-outline: rgba(0, 0, 0, .18);
+
+  /* cienie */
+  --shadow-pack: 0 1px 2px rgba(80, 60, 20, .08), 0 28px 50px -14px rgba(110, 85, 30, .35);
+  --shadow-primary: 0 10px 24px -10px rgba(60, 45, 10, .5);
+  --shadow-card: 0 14px 28px -16px rgba(60, 45, 10, .35);
+  --shadow-small: 0 1px 2px rgba(60, 45, 10, .12);
+
+  /* odstępy */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  /* promienie */
+  --radius-pack: 4px;
+  --radius-small: 6px;
+  --radius-medium: 8px;
+  --radius: 10px;
+  --radius-card: 11px;
+  --radius-large: 20px;
+  --radius-pill: 999px;
+
+  /* pismo */
+  --font-ui: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-size-mana: 8px;
+  --font-size-2xs: 10px;
+  --font-size-xs: 11px;
+  --font-size-card-name: 11.5px;
+  --font-size-sm: 12px;
+  --font-size-label: 13px;
+  --font-size-base: 14px;
+  --font-size-lead: 15px;
+  --font-size-button: 16px;
+  --font-size-pack-name: 18px;
+  --font-size-results-title: 28px;
+  --font-size-title: 40px;
+  --font-size-pack-code: 64px;
+
+  /* rozmiary układu i elementów */
+  --size-topbar-height: 68px;
+  --size-logo: 38px;
+  --size-avatar: 30px;
+  --size-content: 1120px;
+  --size-results: 1160px;
+  --size-panel: 400px;
+  --size-stage-min-height: 560px;
+  --size-pack-width: 250px;
+  --size-pack-height: 420px;
+  --size-pack-crimp: 18px;
+  --size-pack-sun: 64px;
+  --size-sun-rays: 900px;
+  --size-sun-glow: 380px;
+  --size-sun-ring: 330px;
+  --size-sun-ring-outer: 460px;
+  --size-field-height: 48px;
+  --size-open-button-height: 56px;
+  --size-stepper-button: 46px;
+  --size-stepper-value: 44px;
+  --size-quick-width: 40px;
+  --size-quick-height: 32px;
+  --size-count-badge: 30px;
+  --size-rarity-dot: 8px;
+  --size-mana-symbol: 11px;
+  --size-checkbox: 16px;
+  --size-lead-width: 34ch;
+}
+
+/* ----- Style bazowe ----- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--color-bg);
+  /* ciepłe światło z góry i drobna siatka kropek */
+  background-image:
+    radial-gradient(ellipse 70% 55% at 30% 0%, var(--color-sun-glow), transparent 70%),
+    radial-gradient(circle, var(--color-dot-grid) 1px, transparent 1.2px);
+  background-size: 100% 100%, 22px 22px;
+  background-attachment: fixed;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+}
+
+/* ===== Atomy ===== */
+
+/* BrandLogo */
+.brand-logo {
+  width: var(--size-logo);
+  height: var(--size-logo);
+}
+
+.brand-logo__outline {
+  stroke: var(--color-logo-outline);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.brand-logo__petal--white { fill: var(--color-mana-white); }
+.brand-logo__petal--blue { fill: var(--color-mana-blue); }
+.brand-logo__petal--black { fill: var(--color-mana-black); }
+.brand-logo__petal--red { fill: var(--color-mana-red); }
+.brand-logo__petal--green { fill: var(--color-mana-green); }
+
+.brand-logo__center {
+  fill: var(--color-logo-outline);
+  stroke: none;
+}
+
+/* BaseButton */
+.base-button {
+  font-size: var(--font-size-base);
+  cursor: pointer;
+}
+
+.base-button:disabled {
+  cursor: not-allowed;
+}
+
+.base-button--primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--size-open-button-height);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-primary-bg);
+  color: var(--color-primary-text);
+  font-size: var(--font-size-button);
+  font-weight: 500;
+  box-shadow: var(--shadow-primary);
+}
+
+.base-button--primary:disabled {
+  opacity: .6;
+}
+
+.base-button--text {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+}
+
+.base-button--outline {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-medium);
+  background: none;
+  color: var(--color-text);
+}
+
+.base-button--text:disabled,
+.base-button--outline:disabled {
+  border-color: var(--color-border);
+  color: var(--color-text-faint);
+}
+
+/* RarityDot */
+.rarity-dot {
+  display: inline-block;
+  flex: none;
+  width: var(--size-rarity-dot);
+  height: var(--size-rarity-dot);
+  border-radius: 50%;
+}
+
+.rarity-dot--common { background: var(--color-rarity-common); }
+.rarity-dot--uncommon { background: var(--color-rarity-uncommon); }
+.rarity-dot--rare { background: var(--color-rarity-rare); }
+.rarity-dot--mythic { background: var(--color-rarity-mythic); }
+
+/* CountBadge */
+.count-badge {
+  display: grid;
+  place-items: center;
+  min-width: var(--size-count-badge);
+  height: var(--size-count-badge);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-card-badge-bg);
+  color: var(--color-card-badge-text);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  box-shadow: 0 0 0 3px var(--color-bg);
+}
+
+/* ManaSymbol */
+.mana-symbol {
+  display: grid;
+  place-items: center;
+  width: var(--size-mana-symbol);
+  height: var(--size-mana-symbol);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--color-mana-outline);
+}
+
+.mana-symbol--white { background: var(--color-mana-white); }
+.mana-symbol--blue { background: var(--color-mana-blue); }
+.mana-symbol--black { background: var(--color-mana-black); }
+.mana-symbol--red { background: var(--color-mana-red); }
+.mana-symbol--green { background: var(--color-mana-green); }
+
+.mana-symbol--generic {
+  background: var(--color-mana-colorless);
+  color: var(--color-mana-generic-text);
+  font-size: var(--font-size-mana);
+  font-weight: 600;
+}
+
+/* StatusMessage */
+.status-message {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.status-message--error {
+  color: var(--color-error);
+}
+
+/* ===== Molekuły ===== */
+
+/* SetSelect */
+.set-select__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-label);
+  font-weight: 500;
+}
+
+.set-select__field {
+  width: 100%;
+  height: var(--size-field-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  color: var(--color-text);
+  font-size: var(--font-size-lead);
+  cursor: pointer;
+}
+
+/* ProductOption */
+.product-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  text-align: left;
+  cursor: pointer;
+}
+
+.product-option--selected {
+  border-color: var(--color-sun);
+  background: var(--color-option-selected-bg);
+  box-shadow: inset 0 0 0 1px var(--color-sun), 0 0 0 4px var(--color-option-selected-ring);
+}
+
+/* kropka wybranej opcji w prawym górnym rogu */
+.product-option--selected::after {
+  content: "";
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: var(--size-rarity-dot);
+  height: var(--size-rarity-dot);
+  border-radius: 50%;
+  background: var(--color-sun);
+  box-shadow: 0 0 0 3px var(--color-option-dot-ring);
+}
+
+.product-option__title {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.product-option__description {
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+/* PackCounter */
+.pack-counter__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-label);
+  font-weight: 500;
+}
+
+.pack-counter__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pack-counter__stepper {
+  display: flex;
+  align-items: center;
+  height: var(--size-field-height);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-card);
+}
+
+.pack-counter__step {
+  width: var(--size-stepper-button);
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: var(--font-size-pack-name);
+  cursor: pointer;
+}
+
+.pack-counter__step:disabled {
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+.pack-counter__value {
+  width: var(--size-stepper-value);
+  font-size: var(--font-size-button);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.pack-counter__quick-list {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.pack-counter__quick {
+  min-width: var(--size-quick-width);
+  height: var(--size-quick-height);
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+}
+
+.pack-counter__quick--selected {
+  background: var(--color-sun-soft);
+  color: var(--color-accent-text);
+  font-weight: 500;
+}
+
+/* CardTile */
+.card-tile {
+  min-width: 0;
+  margin: 0;
+}
+
+.card-tile__frame {
+  --card-glow: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  aspect-ratio: 63 / 88;
+  padding: var(--space-2);
+  border: 1px solid var(--color-rarity-common-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card-face);
+  color: var(--color-card-text);
+  box-shadow: 0 0 0 1px var(--card-glow), 0 0 22px 2px var(--card-glow), var(--shadow-card);
+}
+
+.card-tile__frame--rarity-uncommon {
+  --card-glow: var(--color-rarity-uncommon-glow);
+  border-color: var(--color-rarity-uncommon-border);
+}
+
+.card-tile__frame--rarity-rare {
+  --card-glow: var(--color-rarity-rare-glow);
+  border-color: var(--color-rarity-rare-border);
+}
+
+.card-tile__frame--rarity-mythic {
+  --card-glow: var(--color-rarity-mythic-glow);
+  border-color: var(--color-rarity-mythic-border);
+}
+
+/* tęczowy połysk karty foil */
+.card-tile__frame--foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-foil-sheen);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.card-tile__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+}
+
+.card-tile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-card-panel-border);
+  border-radius: var(--radius-small);
+  background: var(--color-card-panel);
+}
+
+.card-tile__name {
+  overflow: hidden;
+  font-size: var(--font-size-card-name);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-tile__cost {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.card-tile__art {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+}
+
+/* słońce i wzgórze na zastępczej ilustracji */
+.card-tile__art::before {
+  content: "";
+  position: absolute;
+  top: 14%;
+  right: 14%;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-art-sun);
+}
+
+.card-tile__art::after {
+  content: "";
+  position: absolute;
+  right: -10%;
+  bottom: -30%;
+  left: -10%;
+  height: 65%;
+  border-radius: 50% 50% 0 0;
+  background: var(--color-art-hill);
+}
+
+.card-tile__art--white { background: linear-gradient(170deg, var(--color-art-white-top), var(--color-art-white-bottom)); }
+.card-tile__art--blue { background: linear-gradient(170deg, var(--color-art-blue-top), var(--color-art-blue-bottom)); }
+.card-tile__art--black { background: linear-gradient(170deg, var(--color-art-black-top), var(--color-art-black-bottom)); }
+.card-tile__art--red { background: linear-gradient(170deg, var(--color-art-red-top), var(--color-art-red-bottom)); }
+.card-tile__art--green { background: linear-gradient(170deg, var(--color-art-green-top), var(--color-art-green-bottom)); }
+.card-tile__art--colorless { background: linear-gradient(170deg, var(--color-art-colorless-top), var(--color-art-colorless-bottom)); }
+
+.card-tile__type {
+  overflow: hidden;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-card-panel-border);
+  border-radius: var(--radius-small);
+  background: var(--color-card-panel);
+  color: var(--color-card-type-text);
+  font-size: var(--font-size-2xs);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-tile__text {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  height: 24%;
+  padding: var(--space-2);
+  border: 1px solid var(--color-card-panel-border);
+  border-radius: var(--radius-small);
+  background: var(--color-card-panel);
+}
+
+.card-tile__text-line {
+  display: block;
+  height: var(--space-1);
+  border-radius: 2px;
+  background: var(--color-card-text-line);
+}
+
+.card-tile__text-line--short {
+  width: 60%;
+}
+
+.card-tile__foil-tag {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  left: var(--space-3);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-rarity-common-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-card-panel);
+  color: var(--color-card-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.card-tile__badge {
+  position: absolute;
+  top: calc(-1 * var(--space-3));
+  right: calc(-1 * var(--space-3));
+}
+
+.card-tile__caption {
+  overflow: hidden;
+  margin: var(--space-3) 0 2px;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card-tile__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* RaritySummary */
+.rarity-summary {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+}
+
+.rarity-summary__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ResultsToolbar */
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.results-toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.results-toolbar__label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+}
+
+.results-toolbar__sort-list {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+.results-toolbar__sort {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-label);
+  cursor: pointer;
+}
+
+.results-toolbar__sort--selected {
+  background: var(--color-card);
+  color: var(--color-text);
+  font-weight: 500;
+  box-shadow: var(--shadow-small);
+}
+
+.results-toolbar__order {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-medium);
+  background: var(--color-card);
+  color: var(--color-text);
+  font-size: var(--font-size-label);
+  cursor: pointer;
+}
+
+.results-toolbar__grouping {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-label);
+  cursor: pointer;
+}
+
+.results-toolbar__checkbox {
+  display: grid;
+  place-items: center;
+  width: var(--size-checkbox);
+  height: var(--size-checkbox);
+  margin: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--space-1);
+  background: var(--color-card);
+  appearance: none;
+  cursor: pointer;
+}
+
+.results-toolbar__checkbox:checked {
+  border-color: transparent;
+  background: var(--color-primary-bg);
+}
+
+/* znaczek „ptaszek” w zaznaczonym polu */
+.results-toolbar__checkbox:checked::after {
+  content: "";
+  width: var(--space-1);
+  height: var(--space-2);
+  margin-top: -2px;
+  border: solid var(--color-primary-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ===== Organizmy ===== */
+
+/* TopBar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--size-topbar-height);
+  padding: 0 var(--space-7);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-topbar-bg);
+  backdrop-filter: blur(8px);
+}
+
+.top-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.top-bar__name {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.top-bar__name-suffix {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.top-bar__nav {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.top-bar__link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+  text-decoration: none;
+}
+
+.top-bar__link--active {
+  background: var(--color-accent-bg);
+  color: var(--color-accent-text);
+  font-weight: 500;
+}
+
+.top-bar__link--disabled {
+  color: var(--color-text-faint);
+  cursor: not-allowed;
+}
+
+.top-bar__account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.top-bar__avatar {
+  display: grid;
+  place-items: center;
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* BoosterStage */
+.booster-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--size-stage-min-height);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-stage-bg);
+}
+
+.booster-stage__rays {
+  position: absolute;
+  width: var(--size-sun-rays);
+  height: var(--size-sun-rays);
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--color-stage-ray) 0deg 3deg, transparent 3deg 15deg);
+  mask: radial-gradient(circle, black 0%, transparent 62%);
+}
+
+.booster-stage__glow {
+  position: absolute;
+  width: var(--size-sun-glow);
+  height: var(--size-sun-glow);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-stage-glow) 0%, var(--color-stage-glow-fade) 45%, transparent 70%);
+}
+
+.booster-stage__ring {
+  position: absolute;
+  width: var(--size-sun-ring);
+  height: var(--size-sun-ring);
+  border: 1px solid var(--color-stage-ring);
+  border-radius: 50%;
+}
+
+.booster-stage__ring--outer {
+  width: var(--size-sun-ring-outer);
+  height: var(--size-sun-ring-outer);
+  border-style: dashed;
+  border-color: var(--color-stage-ring-outer);
+}
+
+.booster-stage__count {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-5);
+  right: var(--space-5);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+
+.booster-stage__stack {
+  position: relative;
+  width: var(--size-pack-width);
+  height: var(--size-pack-height);
+}
+
+.booster-stage__pack {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-pack-border);
+  border-radius: var(--radius-pack);
+  background: var(--color-pack-front);
+  box-shadow: var(--shadow-pack);
+}
+
+/* dwie paczki w tle, przesunięte i obrócone (docs/design.md, sekcja 5) */
+.booster-stage__pack--back {
+  border-color: var(--color-pack-back-border);
+  background: var(--color-pack-back);
+  box-shadow: none;
+  transform: translate(18px, -14px) rotate(4deg);
+}
+
+.booster-stage__pack--back-far {
+  border-color: var(--color-pack-back-border);
+  background: var(--color-pack-back-far);
+  box-shadow: none;
+  transform: translate(34px, -26px) rotate(8deg);
+}
+
+.booster-stage__crimp {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: var(--size-pack-crimp);
+  background: repeating-linear-gradient(90deg, var(--color-pack-crimp) 0 2px, transparent 2px 6px);
+}
+
+.booster-stage__crimp--top { top: 0; }
+.booster-stage__crimp--bottom { bottom: 0; }
+
+.booster-stage__pack-body {
+  position: absolute;
+  inset: var(--size-pack-crimp) 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+}
+
+.booster-stage__product {
+  color: var(--color-pack-detail);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.booster-stage__art {
+  display: grid;
+  place-items: center;
+  gap: var(--space-4);
+  margin: auto 0;
+}
+
+.booster-stage__sun {
+  width: var(--size-pack-sun);
+  height: var(--size-pack-sun);
+}
+
+.booster-stage__sun-core {
+  fill: var(--color-sun);
+}
+
+.booster-stage__sun-center {
+  fill: var(--color-primary-text);
+}
+
+.booster-stage__code {
+  color: var(--color-pack-title);
+  font-size: var(--font-size-pack-code);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.booster-stage__set-name {
+  color: var(--color-pack-title);
+  font-size: var(--font-size-pack-name);
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+.booster-stage__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-pack-divider);
+  color: var(--color-pack-detail);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+}
+
+/* OpenPackPanel */
+.open-pack-panel__eyebrow {
+  display: inline-flex;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-sun-soft);
+  color: var(--color-eyebrow-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+
+.open-pack-panel__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-title);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.05;
+}
+
+.open-pack-panel__lead {
+  max-width: var(--size-lead-width);
+  margin: 0 0 var(--space-7);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lead);
+  line-height: 1.5;
+}
+
+.open-pack-panel__field {
+  margin-bottom: var(--space-6);
+}
+
+.open-pack-panel__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-label);
+  font-weight: 500;
+}
+
+.open-pack-panel__products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.open-pack-panel__summary {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.open-pack-panel__summary-total {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.open-pack-panel__error {
+  margin-top: var(--space-3);
+}
+
+/* CardGrid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-grid__item {
+  min-width: 0;
+}
+
+/* ResultsSection */
+.results-section {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-results-bg);
+  backdrop-filter: blur(10px);
+}
+
+.results-section__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.results-section__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-results-title);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.results-section__description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+.results-section__highlight {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* ===== Szablony ===== */
+
+/* MainLayout */
+.main-layout__footer {
+  max-width: var(--size-content);
+  margin: 0 auto;
+  padding: 0 var(--space-7) var(--space-7);
+  color: var(--color-text-faint);
+  font-size: var(--font-size-sm);
+}
+
+/* ===== Widoki ===== */
+
+/* OpenPackView */
+.open-pack-view__status {
+  max-width: var(--size-content);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-7);
+}
+
+.open-pack-view__stage {
+  display: grid;
+  grid-template-columns: 1fr var(--size-panel);
+  align-items: center;
+  gap: var(--space-8);
+  max-width: var(--size-content);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-7);
+}
+
+.open-pack-view__results {
+  max-width: calc(var(--size-results) - 2 * var(--space-7));
+  margin: 0 auto var(--space-8);
+}
