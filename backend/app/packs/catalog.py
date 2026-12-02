@@ -83,7 +83,7 @@ class Catalog:
     def open_pack(self, set_code: str, booster_type: str, rng: Random) -> OpenedPack:
         loaded = self._sets.get(set_code.upper())
         if loaded is None or booster_type not in loaded.boosters:
-            raise UnknownBoosterError(f"Nie ma paczki {booster_type} w wydaniu {set_code}.")
+            raise UnknownBoosterError(f"There is no {booster_type} booster in set {set_code}.")
         drawn = open_booster(loaded.boosters[booster_type], rng)
         cards = [self._describe_card(loaded.cards_by_uuid[card.uuid], card) for card in drawn]
         return OpenedPack(set_code=loaded.data.code, booster_type=booster_type, cards=cards)

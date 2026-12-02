@@ -1,6 +1,6 @@
 <!-- Logo „gwiazda many” (design/logo/logo-star-a-*). Kolor obwódki zmienia się z motywem przez token. -->
 <template>
-  <svg class="brand-logo" viewBox="-52 -52 104 104" role="img" aria-label="Logo MTG Pack Simulator">
+  <svg class="brand-logo" viewBox="-52 -52 104 104" role="img" aria-label="MTG Pack Simulator logo">
     <g class="brand-logo__outline" transform="translate(0 4)">
       <polygon class="brand-logo__petal brand-logo__petal--white" points="0,0 -11.17,-15.37 0.00,-46.00 11.17,-15.37" />
       <polygon class="brand-logo__petal brand-logo__petal--blue" points="0,0 11.17,-15.37 43.75,-14.21 18.07,5.87" />

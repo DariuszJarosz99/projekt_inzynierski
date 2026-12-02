@@ -41,7 +41,7 @@ function onDialogClick(event) {
   <dialog
     ref="dialog"
     class="card-preview-dialog"
-    :aria-label="card ? `Podgląd karty ${card.name}` : 'Podgląd karty'"
+    :aria-label="card ? `Card preview: ${card.name}` : 'Card preview'"
     @click="onDialogClick"
     @close="emit('close')"
   >
@@ -58,7 +58,7 @@ function onDialogClick(event) {
           <p class="card-preview-dialog__name">{{ card.name }}</p>
           <p class="card-preview-dialog__meta"><RarityDot :rarity="card.rarity" />{{ cardRarityText(card) }}</p>
         </div>
-        <BaseButton variant="outline" @click="emit('close')">Zamknij</BaseButton>
+        <BaseButton variant="outline" @click="emit('close')">Close</BaseButton>
       </div>
     </div>
   </dialog>

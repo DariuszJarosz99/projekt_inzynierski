@@ -3,6 +3,7 @@ AGENTS.md
 CLAUDE.md
 docs/
 design/
+todo.md
 
 # Frontend: zależności i wynik budowania odtwarza się poleceniami npm
 node_modules/

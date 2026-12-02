@@ -13,7 +13,7 @@ function onChange(event) {
 
 <template>
   <div class="set-select">
-    <label class="set-select__label" for="set-select">Dodatek</label>
+    <label class="set-select__label" for="set-select">Set</label>
     <select id="set-select" class="set-select__field" :value="selectedCode" @change="onChange">
       <option v-for="set in sets" :key="set.code" :value="set.code">{{ set.name }} · {{ set.code }}</option>
     </select>

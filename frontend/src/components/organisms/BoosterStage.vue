@@ -15,7 +15,7 @@ const RAY_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315]
 </script>
 
 <template>
-  <div class="booster-stage" :aria-label="`Podgląd: ${productName}, ${setName}`">
+  <div class="booster-stage" :aria-label="`Preview: ${productName}, ${setName}`">
     <div class="booster-stage__rays"></div>
     <div class="booster-stage__glow"></div>
     <div class="booster-stage__ring booster-stage__ring--outer"></div>

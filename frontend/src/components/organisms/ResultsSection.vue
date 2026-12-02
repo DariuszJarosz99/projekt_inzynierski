@@ -23,11 +23,11 @@ const emit = defineEmits(['sortKeyChange', 'orderToggle', 'groupedChange', 'card
   <section class="results-section" aria-labelledby="results-title">
     <div class="results-section__head">
       <div>
-        <h2 id="results-title" class="results-section__title">Twoje dropy</h2>
+        <h2 id="results-title" class="results-section__title">Your pulls</h2>
         <p class="results-section__description">
           {{ description }} ·
           <span class="results-section__highlight">{{ formatCardCount(totalCount) }}</span>,
-          <span class="results-section__highlight">{{ uniqueCount }} unikalnych</span>
+          <span class="results-section__highlight">{{ uniqueCount }} unique</span>
         </p>
       </div>
       <RaritySummary :rarity-counts="rarityCounts" />

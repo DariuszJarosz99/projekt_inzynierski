@@ -26,16 +26,16 @@ const emit = defineEmits(['setSelect', 'productSelect', 'countChange', 'open'])
 
 <template>
   <form class="open-pack-panel" @submit.prevent="emit('open')">
-    <p class="open-pack-panel__eyebrow">Symulator boosterów</p>
-    <h1 class="open-pack-panel__title">Otwórz paczkę</h1>
-    <p class="open-pack-panel__lead">Wybierz dodatek i rodzaj produktu. Karty losuje serwer według reguł wydania.</p>
+    <p class="open-pack-panel__eyebrow">Booster simulator</p>
+    <h1 class="open-pack-panel__title">Open a pack</h1>
+    <p class="open-pack-panel__lead">Choose a set and a product type. The server draws the cards using the set's rules.</p>
 
     <div class="open-pack-panel__field">
       <SetSelect :sets="sets" :selected-code="selectedSetCode" @select="emit('setSelect', $event)" />
     </div>
 
     <div class="open-pack-panel__field">
-      <span id="product-label" class="open-pack-panel__label">Rodzaj produktu</span>
+      <span id="product-label" class="open-pack-panel__label">Product type</span>
       <div class="open-pack-panel__products" role="radiogroup" aria-labelledby="product-label">
         <ProductOption
           v-for="product in products"
@@ -63,7 +63,7 @@ const emit = defineEmits(['setSelect', 'productSelect', 'countChange', 'open'])
       <span class="open-pack-panel__summary-total">{{ totalCardsText }}</span>
     </div>
     <BaseButton class="open-pack-panel__submit" type="submit" :is-disabled="isOpening">
-      {{ isOpening ? 'Otwieranie…' : 'Otwórz' }}
+      {{ isOpening ? 'Opening…' : 'Open' }}
     </BaseButton>
     <StatusMessage v-if="errorMessage" class="open-pack-panel__error" :text="errorMessage" variant="error" />
   </form>

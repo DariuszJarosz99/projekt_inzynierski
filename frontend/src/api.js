@@ -32,13 +32,13 @@ const API_PREFIX = '/api'
  * @property {Card[]} cards
  */
 
-/** Wysyła zapytanie i zwraca odpowiedź JSON. Błąd zamienia na wyjątek z polskim komunikatem. */
+/** Wysyła zapytanie i zwraca odpowiedź JSON. Błąd zamienia na wyjątek z komunikatem po angielsku. */
 async function request(path, options = {}) {
   let response
   try {
     response = await fetch(`${API_PREFIX}${path}`, { headers: { Accept: 'application/json' }, ...options })
   } catch {
-    throw new Error('Brak połączenia z serwerem.')
+    throw new Error('Cannot connect to the server.')
   }
   if (!response.ok) {
     throw new Error(await readErrorMessage(response))
@@ -56,7 +56,7 @@ async function readErrorMessage(response) {
   } catch {
     // odpowiedź nie jest JSON-em, zostaje komunikat ogólny
   }
-  return `Serwer zwrócił błąd (${response.status}).`
+  return `The server returned an error (${response.status}).`
 }
 
 /** @returns {Promise<CardSet[]>} */

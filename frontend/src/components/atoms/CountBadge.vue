@@ -5,7 +5,7 @@ defineProps({
 </script>
 
 <template>
-  <span class="count-badge" :aria-label="`Liczba kopii: ${count}`">{{ count }}×</span>
+  <span class="count-badge" :aria-label="`Copies: ${count}`">{{ count }}×</span>
 </template>
 
 <style scoped>

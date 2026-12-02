@@ -18,7 +18,7 @@ function parseTypedCount(text) {
   return Math.min(Math.max(Math.round(typed), props.minCount), props.maxCount)
 }
 
-// Podczas pisania zgłaszamy każdą poprawną liczbę, żeby „Otwórz” zawsze używał tego, co widać w polu.
+// Podczas pisania zgłaszamy każdą poprawną liczbę, żeby „Open” zawsze używał tego, co widać w polu.
 function onInput(event) {
   const typedCount = parseTypedCount(event.target.value)
   if (typedCount !== null) {
@@ -42,7 +42,7 @@ function onChange(event) {
         <button
           type="button"
           class="pack-counter__step"
-          aria-label="Mniej"
+          aria-label="Decrease"
           :disabled="count <= minCount"
           @click="emit('countChange', count - 1)"
         >
@@ -63,7 +63,7 @@ function onChange(event) {
         <button
           type="button"
           class="pack-counter__step"
-          aria-label="Więcej"
+          aria-label="Increase"
           :disabled="count >= maxCount"
           @click="emit('countChange', count + 1)"
         >

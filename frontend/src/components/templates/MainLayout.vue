@@ -10,9 +10,9 @@ import TopBar from '../organisms/TopBar.vue'
       <slot />
     </main>
     <footer class="main-layout__footer">
-      Projekt nieoficjalny: Fan Content dozwolony przez Fan Content Policy. Nie jest zatwierdzony ani wspierany
-      przez Wizards of the Coast. Obrazy kart i symbole many należą do Wizards of the Coast, LLC.
-      Obrazy kart pochodzą ze Scryfall, dane kart z MTGJSON.
+      MTG Pack Simulator is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed
+      by Wizards. Card images and mana symbols are property of Wizards of the Coast, LLC.
+      Card images come from Scryfall, card data from MTGJSON.
     </footer>
   </div>
 </template>

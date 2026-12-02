@@ -39,7 +39,7 @@ const emit = defineEmits(['select'])
         }"
         role="button"
         tabindex="0"
-        :aria-label="`Podgląd karty ${card.name}`"
+        :aria-label="`Preview ${card.name}`"
         @click="emit('select')"
         @keydown.enter.prevent="emit('select')"
         @keydown.space.prevent="emit('select')"

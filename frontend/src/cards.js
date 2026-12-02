@@ -39,15 +39,7 @@ export function cardColorName(card) {
   return MANA_COLOR_NAMES[card.colors[0]]
 }
 
-/** 1 karta, 2 karty, 5 kart, 22 karty, 112 kart */
+/** 1 card, 2 cards, 112 cards (po angielsku liczba pojedyncza jest tylko dla 1) */
 export function formatCardCount(count) {
-  const lastDigit = count % 10
-  const lastTwoDigits = count % 100
-  if (count === 1) {
-    return '1 karta'
-  }
-  if (lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14)) {
-    return `${count} karty`
-  }
-  return `${count} kart`
+  return count === 1 ? '1 card' : `${count} cards`
 }

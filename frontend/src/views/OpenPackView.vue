@@ -20,18 +20,18 @@ const PRODUCTS = [
   {
     key: 'pack',
     name: 'Booster Pack',
-    description: 'pojedyncza paczka',
+    description: 'single pack',
     packsPerUnit: 1,
     maxCount: MAX_BOX_COUNT * PACKS_PER_BOX,
-    counterLabel: 'Liczba paczek',
+    counterLabel: 'Number of packs',
   },
   {
     key: 'box',
     name: 'Booster Box',
-    description: `${PACKS_PER_BOX} paczek`,
+    description: `${PACKS_PER_BOX} packs`,
     packsPerUnit: PACKS_PER_BOX,
     maxCount: MAX_BOX_COUNT,
-    counterLabel: 'Liczba boxów',
+    counterLabel: 'Number of boxes',
   },
 ]
 const QUICK_PACK_COUNTS = [1, 3, 6, 12]
@@ -59,7 +59,7 @@ const totalCardsText = computed(() => {
 })
 
 async function loadSets() {
-  const loadedSets = await runSetsAction(getSets, 'Nie udało się wczytać listy wydań. Odśwież stronę.')
+  const loadedSets = await runSetsAction(getSets, 'Could not load the list of sets. Refresh the page.')
   if (loadedSets && loadedSets.length > 0) {
     sets.value = loadedSets
     selectedSetCode.value = loadedSets[0].code
@@ -76,7 +76,7 @@ async function openSelectedProduct() {
 
 async function onOpen() {
   const description = `${summaryText.value} · ${selectedSet.value.name}`
-  const cards = await runOpenAction(openSelectedProduct, 'Nie udało się otworzyć paczki. Spróbuj ponownie.')
+  const cards = await runOpenAction(openSelectedProduct, 'Could not open the pack. Please try again.')
   if (cards) {
     openedCards.value = cards
     openedDescription.value = description
@@ -103,7 +103,7 @@ onMounted(loadSets)
 <template>
   <MainLayout>
     <div class="open-pack-view">
-      <StatusMessage v-if="isLoadingSets" class="open-pack-view__status" text="Wczytywanie wydań…" />
+      <StatusMessage v-if="isLoadingSets" class="open-pack-view__status" text="Loading sets…" />
       <StatusMessage
         v-else-if="setsErrorMessage"
         class="open-pack-view__status"
@@ -113,7 +113,7 @@ onMounted(loadSets)
       <StatusMessage
         v-else-if="!selectedSet"
         class="open-pack-view__status"
-        text="Brak wczytanych wydań. Pobierz dane poleceniem „python -m app.cli sync KOD” w katalogu backend."
+        text="No sets loaded. Download the data with “python -m app.cli sync CODE” in the backend folder."
       />
       <template v-else>
         <section class="open-pack-view__stage">

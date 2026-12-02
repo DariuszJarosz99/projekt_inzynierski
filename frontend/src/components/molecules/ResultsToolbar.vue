@@ -8,18 +8,18 @@ defineProps({
 const emit = defineEmits(['sortKeyChange', 'orderToggle', 'groupedChange'])
 
 const SORT_OPTIONS = [
-  { key: 'rarity', label: 'Rzadkość' },
-  { key: 'name', label: 'Nazwa' },
-  { key: 'color', label: 'Kolor' },
-  { key: 'manaValue', label: 'Koszt many' },
-  { key: 'count', label: 'Liczba' },
+  { key: 'rarity', label: 'Rarity' },
+  { key: 'name', label: 'Name' },
+  { key: 'color', label: 'Color' },
+  { key: 'manaValue', label: 'Mana value' },
+  { key: 'count', label: 'Count' },
 ]
 </script>
 
 <template>
   <div class="results-toolbar">
     <div class="results-toolbar__group">
-      <span id="results-sort-label" class="results-toolbar__label">Sortuj</span>
+      <span id="results-sort-label" class="results-toolbar__label">Sort by</span>
       <div class="results-toolbar__sort-list" role="radiogroup" aria-labelledby="results-sort-label">
         <button
           v-for="option in SORT_OPTIONS"
@@ -35,7 +35,7 @@ const SORT_OPTIONS = [
         </button>
       </div>
       <button type="button" class="results-toolbar__order" @click="emit('orderToggle')">
-        {{ isDescending ? 'Malejąco' : 'Rosnąco' }}
+        {{ isDescending ? 'Descending' : 'Ascending' }}
       </button>
     </div>
     <label class="results-toolbar__grouping">
@@ -45,7 +45,7 @@ const SORT_OPTIONS = [
         :checked="isGrouped"
         @change="emit('groupedChange', $event.target.checked)"
       />
-      Sumuj duplikaty
+      Group duplicates
     </label>
   </div>
 </template>

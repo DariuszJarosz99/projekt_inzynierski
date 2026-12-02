@@ -60,4 +60,4 @@ def test_open_with_max_count_is_allowed(client: TestClient) -> None:
 def test_open_unknown_booster_returns_404_with_polish_message(client: TestClient) -> None:
     response = client.post("/api/sets/SAM/boosters/balanced/open")
     assert response.status_code == 404
-    assert response.json()["detail"] == "Nie ma paczki balanced w wydaniu SAM."
+    assert response.json()["detail"] == "There is no balanced booster in set SAM."

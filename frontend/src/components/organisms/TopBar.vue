@@ -10,15 +10,15 @@ import BrandLogo from '../atoms/BrandLogo.vue'
       <BrandLogo class="top-bar__logo" />
       <span class="top-bar__name">MTG PACK <span class="top-bar__name-suffix">SIMULATOR</span></span>
     </RouterLink>
-    <nav class="top-bar__nav" aria-label="Główna nawigacja">
-      <RouterLink class="top-bar__link" exact-active-class="top-bar__link--active" to="/">Otwieranie</RouterLink>
-      <span class="top-bar__link top-bar__link--disabled" aria-disabled="true">Historia</span>
-      <span class="top-bar__link top-bar__link--disabled" aria-disabled="true">Statystyki</span>
+    <nav class="top-bar__nav" aria-label="Main navigation">
+      <RouterLink class="top-bar__link" exact-active-class="top-bar__link--active" to="/">Open packs</RouterLink>
+      <span class="top-bar__link top-bar__link--disabled" aria-disabled="true">History</span>
+      <span class="top-bar__link top-bar__link--disabled" aria-disabled="true">Statistics</span>
     </nav>
-    <div class="top-bar__account" title="Konta użytkowników pojawią się później">
-      <BaseButton variant="text" is-disabled>Zaloguj</BaseButton>
-      <BaseButton variant="outline" is-disabled>Załóż konto</BaseButton>
-      <span class="top-bar__avatar" aria-label="Gość">G</span>
+    <div class="top-bar__account" title="User accounts are coming later">
+      <BaseButton variant="text" is-disabled>Log in</BaseButton>
+      <BaseButton variant="outline" is-disabled>Sign up</BaseButton>
+      <span class="top-bar__avatar" aria-label="Guest">G</span>
     </div>
   </header>
 </template>
