@@ -5,3 +5,4 @@ NAPOTKANE PROBLEMY
 
 1. Lista rozwijana przy wyborze dodatku powinna być zaokrąglona na krańcach żeby pasowała do dodatku.
 2. Pogrubienie przycisków sortowania minimalnie zmienia pozycję przycisków
+3. W booster-stage usunąć licznik boosterów w prawym górnym rogu

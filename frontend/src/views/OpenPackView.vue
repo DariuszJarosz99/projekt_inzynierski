@@ -6,10 +6,13 @@ import StatusMessage from '../components/atoms/StatusMessage.vue'
 import BoosterStage from '../components/organisms/BoosterStage.vue'
 import CardPreviewDialog from '../components/organisms/CardPreviewDialog.vue'
 import OpenPackPanel from '../components/organisms/OpenPackPanel.vue'
+import PackPile from '../components/organisms/PackPile.vue'
 import ResultsSection from '../components/organisms/ResultsSection.vue'
 import MainLayout from '../components/templates/MainLayout.vue'
 import { useAction } from '../composables/useAction.js'
 import { useCardList } from '../composables/useCardList.js'
+import { IS_PACK_PILE_ENABLED } from '../features.js'
+import { getPackImage } from '../packImages.js'
 
 // Rodzaje produktu to tylko Booster Pack i Booster Box (docs/frontend.md). Box to 36 zwykłych paczek.
 // Najwięcej można zamówić 36 boxów. Paczek pojedynczo można tyle samo, co w 36 boxach (36 × 36 = 1296),
@@ -53,6 +56,8 @@ const { sortKey, isDescending, isGrouped, items, uniqueCount, rarityCounts } = u
 const selectedSet = computed(() => sets.value.find((set) => set.code === selectedSetCode.value))
 const selectedProduct = computed(() => PRODUCTS.find((product) => product.key === selectedProductKey.value))
 const summaryText = computed(() => `${count.value} × ${selectedProduct.value.name}`)
+// liczba paczek na scenie: Booster Box pokazuje paczki, z których się składa (1 box = 36 paczek)
+const stagePackCount = computed(() => count.value * selectedProduct.value.packsPerUnit)
 const totalCardsText = computed(() => {
   const packCount = count.value * selectedProduct.value.packsPerUnit
   return formatCardCount(packCount * selectedSet.value.cardsPerPack)
@@ -124,7 +129,18 @@ onMounted(loadSets)
             :cards-per-pack="selectedSet.cardsPerPack"
             :product-name="selectedProduct.name"
             :count="count"
-          />
+          >
+            <!-- stos paczek; wyłącza się go w src/features.js, wtedy scena pokazuje trzy mockupy jak dawniej -->
+            <PackPile
+              v-if="IS_PACK_PILE_ENABLED"
+              :set-code="selectedSet.code"
+              :set-name="selectedSet.name"
+              :release-year="selectedSet.releaseYear"
+              :cards-per-pack="selectedSet.cardsPerPack"
+              :pack-count="stagePackCount"
+              :image-url="getPackImage(selectedSet.code)"
+            />
+          </BoosterStage>
           <OpenPackPanel
             :sets="sets"
             :selected-set-code="selectedSetCode"

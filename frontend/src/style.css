@@ -49,6 +49,21 @@
   --color-pack-divider: rgba(160, 130, 60, .25);
   --color-pack-title: #1b1a17;
 
+  /* stos paczek na scenie (components/organisms/PackPile.vue, przełącznik w src/features.js) */
+  --color-stage-caption-bg: rgba(255, 255, 255, .85);
+  --size-pack-photo-height: 400px;
+  /* proporcje zdjęcia paczki: 1024 × 1536 */
+  --pack-photo-aspect-ratio: 2 / 3;
+  --shadow-pack-photo: drop-shadow(0 26px 22px rgba(110, 85, 30, .30)) drop-shadow(0 2px 2px rgba(80, 60, 20, .12));
+  --shadow-pack-pile-mockup: 0 10px 22px -10px rgba(110, 85, 30, .35);
+  --filter-pack-fan-back: brightness(.93) saturate(.85);
+  --filter-pack-fan-back-far: brightness(.86) saturate(.7);
+  --filter-pack-pile-photo: brightness(.9) saturate(.8) drop-shadow(0 10px 10px rgba(110, 85, 30, .22));
+  --filter-pack-pile-mockup: brightness(.95) saturate(.9);
+  --pack-swap-duration: 220ms;
+  --pack-fan-duration: 260ms;
+  --pack-throw-duration: 380ms;
+
   /* karta w siatce */
   --color-card-face: #fbf8f0;
   --color-card-panel: #ffffff;
