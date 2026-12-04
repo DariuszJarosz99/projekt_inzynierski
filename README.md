@@ -61,7 +61,7 @@ Użytkownik rejestruje się loginem i hasłem. Hasła są hashowane algorytmem a
 
 ### Dane kart i reguł: MTGJSON + Scryfall
 
-MTGJSON dostarcza dane kart (nazwa, rzadkość, numer) oraz reguły paczek (arkusze kart z wagami i szablony paczek); to społecznościowy zbiór danych, nie dane od wydawcy gry. Pliki wydań są pobierane z MTGJSON do lokalnego katalogu i wczytywane przy starcie aplikacji, więc losowanie nie zależy od połączenia z siecią. Scryfall służy wyłącznie do obrazów kart: adres obrazu powstaje z identyfikatora Scryfall zapisanego przy karcie w MTGJSON, a obrazy ładuje przeglądarka. Aplikacja obsługuje wydania, dla których konfiguracja paczki jest kompletna. Poza zakresem podstawowym pozostają arkusze z równoważeniem kolorów i kartami stałymi.
+MTGJSON dostarcza dane kart (nazwa, rzadkość, numer) oraz reguły paczek (arkusze kart z wagami i szablony paczek); to społecznościowy zbiór danych, nie dane od wydawcy gry. Pliki wydań są pobierane z MTGJSON do lokalnego katalogu i wczytywane przy starcie aplikacji, więc losowanie nie zależy od połączenia z siecią. Scryfall służy wyłącznie do obrazów kart: adres obrazu powstaje z identyfikatora Scryfall zapisanego przy karcie w MTGJSON, a obrazy ładuje przeglądarka. Aplikacja obsługuje wydania, dla których konfiguracja paczki jest kompletna. Poza zakresem podstawowym pozostają równoważenie kolorów (takie arkusze są losowane zwykłym sposobem, po wagach) i arkusze z kartami stałymi.
 
 ### Testy: pytest + SciPy
 

@@ -6,13 +6,25 @@ from app.packs import Catalog, UnknownBoosterError, load_catalog
 from conftest import TEST_IMAGE_URL_TEMPLATE, TEST_SETS_DIR
 
 
-def test_lists_set_with_only_supported_booster_types(catalog: Catalog) -> None:
+def test_lists_set_with_booster_types(catalog: Catalog) -> None:
     [card_set] = catalog.list_sets()
     assert card_set.code == "SAM"
     assert card_set.release_year == 2026
-    # Typ „balanced” używa balanceColors, więc jest pomijany (poza zakresem MVP).
-    assert card_set.booster_types == ["default"]
+    assert card_set.booster_types == ["default", "balanced"]
     assert card_set.cards_per_pack == 5
+
+
+def test_balance_colors_sheet_is_drawn_by_weights(catalog: Catalog) -> None:
+    # Arkusz z balanceColors losujemy jak każdy inny: 3 różne commony, bez wyrównywania kolorów.
+    pack = catalog.open_pack("SAM", "balanced", Random(3))
+    assert sorted(card.uuid for card in pack.cards) == ["sam-c1", "sam-c2", "sam-c3"]
+
+
+def test_booster_with_fixed_sheet_is_skipped(tmp_path) -> None:
+    sample = (TEST_SETS_DIR / "SAM.json").read_text(encoding="utf-8")
+    (tmp_path / "SAM.json").write_text(sample.replace('"balanceColors": true', '"fixed": true'), encoding="utf-8")
+    catalog = load_catalog(tmp_path, TEST_IMAGE_URL_TEMPLATE)
+    assert catalog.list_sets()[0].booster_types == ["default"]
 
 
 def test_opened_pack_has_card_details_and_image_urls(catalog: Catalog) -> None:
@@ -46,7 +58,7 @@ def test_set_code_is_case_insensitive(catalog: Catalog) -> None:
     assert catalog.open_pack("sam", "default", Random(0)).set_code == "SAM"
 
 
-@pytest.mark.parametrize(("set_code", "booster_type"), [("XYZ", "default"), ("SAM", "balanced"), ("SAM", "nope")])
+@pytest.mark.parametrize(("set_code", "booster_type"), [("XYZ", "default"), ("SAM", "nope")])
 def test_unknown_set_or_booster_raises(catalog: Catalog, set_code: str, booster_type: str) -> None:
     with pytest.raises(UnknownBoosterError):
         catalog.open_pack(set_code, booster_type, Random(0))

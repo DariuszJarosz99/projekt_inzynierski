@@ -39,8 +39,10 @@ def find_booster_problem(booster: MtgjsonBooster, card_uuids: set[str]) -> str |
             sheet = booster.sheets.get(sheet_name)
             if sheet is None:
                 return f"brak arkusza {sheet_name}"
-            if sheet.balance_colors or sheet.fixed:
-                return f"arkusz {sheet_name} używa balanceColors lub fixed (poza zakresem MVP)"
+            # balanceColors (wyrównywanie kolorów) silnik na razie pomija i losuje z arkusza zwykłym sposobem, po wagach.
+            # Paczka jest wtedy poprawna, tylko kolory commonów nie są wyrównane.
+            if sheet.fixed:
+                return f"arkusz {sheet_name} używa fixed (poza zakresem MVP)"
             if not sheet.allow_duplicates and count > len(sheet.cards):
                 return f"arkusz {sheet_name} ma za mało kart"
     for sheet_name, sheet in booster.sheets.items():

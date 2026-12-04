@@ -4,6 +4,7 @@ CLAUDE.md
 docs/
 design/
 todo.md
+start.bat
 
 # Frontend: zależności i wynik budowania odtwarza się poleceniami npm
 node_modules/

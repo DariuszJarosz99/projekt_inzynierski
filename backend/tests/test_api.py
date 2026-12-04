@@ -21,7 +21,7 @@ def test_get_sets_returns_camel_case_fields(client: TestClient) -> None:
         "name": "Wydanie przykładowe",
         "releaseYear": 2026,
         "cardsPerPack": 5,
-        "boosterTypes": ["default"],
+        "boosterTypes": ["default", "balanced"],
     }]
 
 
@@ -58,6 +58,6 @@ def test_open_with_max_count_is_allowed(client: TestClient) -> None:
 
 
 def test_open_unknown_booster_returns_404_with_polish_message(client: TestClient) -> None:
-    response = client.post("/api/sets/SAM/boosters/balanced/open")
+    response = client.post("/api/sets/SAM/boosters/nope/open")
     assert response.status_code == 404
-    assert response.json()["detail"] == "There is no balanced booster in set SAM."
+    assert response.json()["detail"] == "There is no nope booster in set SAM."
